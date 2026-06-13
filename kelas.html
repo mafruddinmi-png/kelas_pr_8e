@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Info PR Kelas 8E SMPN 2</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:#020b20;
+color:white;
+overflow-x:hidden;
+min-height:100vh;
+}
+
+/* Bintang */
+
+.star{
+position:fixed;
+background:white;
+border-radius:50%;
+animation:twinkle 3s infinite;
+pointer-events:none;
+}
+
+@keyframes twinkle{
+50%{opacity:.2;}
+}
+
+/* Planet */
+
+.planet{
+position:fixed;
+right:30px;
+top:80px;
+width:120px;
+height:120px;
+background:#cba06c;
+border-radius:50%;
+box-shadow:0 0 40px #cba06c;
+z-index:1;
+}
+
+.ring{
+position:absolute;
+width:180px;
+height:40px;
+border:4px solid rgba(255,255,255,.8);
+border-radius:50%;
+top:40px;
+left:-30px;
+transform:rotate(-20deg);
+}
+
+/* Telescope */
+
+.telescope{
+position:fixed;
+bottom:15px;
+left:15px;
+font-size:55px;
+z-index:2;
+}
+
+/* Header */
+
+header{
+text-align:center;
+padding:25px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(10px);
+position:relative;
+z-index:5;
+}
+
+/* Card */
+
+.card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(8px);
+margin:15px;
+padding:20px;
+border-radius:20px;
+position:relative;
+z-index:5;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+border:none;
+border-radius:10px;
+margin-top:10px;
+}
+
+textarea{
+height:180px;
+}
+
+button{
+padding:10px 15px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin-top:10px;
+}
+
+/* Menu */
+
+.menu{
+position:fixed;
+top:15px;
+right:15px;
+font-size:30px;
+z-index:99999;
+cursor:pointer;
+background:rgba(0,0,0,.3);
+padding:5px 12px;
+border-radius:10px;
+}
+
+.dropdown{
+display:none;
+position:fixed;
+top:60px;
+right:15px;
+background:#111;
+padding:10px;
+border-radius:15px;
+z-index:99999;
+min-width:180px;
+}
+
+.dropdown button{
+width:100%;
+margin:5px 0;
+}
+
+.bubble{
+position:fixed;
+border-radius:50%;
+pointer-events:none;
+animation:pop .7s linear forwards;
+}
+
+@keyframes pop{
+to{
+transform:scale(3);
+opacity:0;
+}
+}
+
+ul{
+padding-left:20px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="planet">
+<div class="ring"></div>
+</div>
+
+<div class="telescope">🔭</div>
+
+<div class="menu" onclick="toggleMenu()">⋮</div>
+
+<div class="dropdown" id="dropdown">
+<button onclick="showLibrary()">📚 Pusaka Ilmu</button>
+<button onclick="shareSite()">🔗 Bagikan</button>
+<button onclick="about()">ℹ️ Info</button>
+</div>
+
+<header>
+<h1>Info PR Kelas 8E SMPN 2</h1>
+<p>Powered & Coding by Fiyyan</p>
+</header>
+
+<div class="card" id="absenCard">
+<h2>Absen Wajib</h2>
+<input id="nama" placeholder="Masukkan nama">
+<button onclick="absen()">Absen</button>
+</div>
+
+<div class="card">
+<h2>PR Hari Ini</h2>
+<p id="prArea"></p>
+</div>
+
+<div class="card">
+<h2>Panel 天皇</h2>
+<button onclick="login()">Masuk</button>
+
+<div id="panel" style="display:none">
+
+<textarea id="editor"></textarea>
+
+<button onclick="savePR()">Simpan PR</button>
+<button onclick="lihatAbsen()">Lihat Absen</button>
+
+</div>
+</div>
+
+<div class="card" id="library" style="display:none">
+
+<h2>Pusaka Ilmu</h2>
+
+<h3>🚀 Astronomy</h3>
+
+<ul>
+<li>🇺🇸 NASA</li>
+<li>🇯🇵 JAXA</li>
+<li>🇨🇳 CNSA</li>
+<li>🇪🇺 ESA</li>
+<li>🇮🇳 ISRO</li>
+<li>🇷🇺 Roscosmos</li>
+<li>🌍 Earth</li>
+<li>🪐 Saturn</li>
+<li>🌌 Andromeda Galaxy</li>
+<li>🕳 Sagittarius A*</li>
+<li>☀ Sirius</li>
+<li>🌫 Orion Nebula</li>
+</ul>
+
+<h3>⚓ WW2 Naval</h3>
+
+<ul>
+<li>🇩🇪 KMS Bismarck</li>
+<li>🇯🇵 IJN Yamato</li>
+<li>🇯🇵 IJN Mutsu</li>
+<li>🇬🇧 HMS Hood</li>
+<li>🇺🇸 USS Enterprise</li>
+</ul>
+
+</div>
+
+<script>
+
+const PASSWORD="天皇";
+
+/* Bintang */
+
+for(let i=0;i<250;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+let size=Math.random()*3+1;
+
+star.style.width=size+"px";
+star.style.height=size+"px";
+
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(star);
+
+}
+
+/* Reset harian */
+
+const today=new Date().toDateString();
+
+if(localStorage.lastDay!==today){
+
+localStorage.lastDay=today;
+localStorage.absenData="[]";
+
+}
+
+/* PR */
+
+if(!localStorage.prData){
+
+localStorage.prData="Belum ada PR.";
+
+}
+
+document.getElementById("prArea").innerText=
+localStorage.prData;
+
+/* Menu */
+
+function toggleMenu(){
+
+const d=document.getElementById("dropdown");
+
+d.style.display=
+d.style.display==="block"?
+"none":"block";
+
+}
+
+/* Absen */
+
+function absen(){
+
+let nama=
+document.getElementById("nama").value;
+
+if(!nama){
+
+alert("Isi nama dulu.");
+return;
+
+}
+
+let data=
+JSON.parse(localStorage.absenData||"[]");
+
+data.push({
+nama:nama,
+jam:new Date().toLocaleTimeString()
+});
+
+localStorage.absenData=
+JSON.stringify(data);
+
+alert("Absen berhasil.");
+
+document.getElementById("absenCard")
+.style.display="none";
+
+}
+
+/* Login */
+
+function login(){
+
+let pw=prompt("Password 天皇");
+
+if(pw===PASSWORD){
+
+document.getElementById("panel")
+.style.display="block";
+
+document.getElementById("editor")
+.value=localStorage.prData;
+
+}else{
+
+alert("Password salah.");
+
+}
+
+}
+
+/* Simpan */
+
+function savePR(){
+
+localStorage.prData=
+document.getElementById("editor")
+.value;
+
+document.getElementById("prArea")
+.innerText=localStorage.prData;
+
+alert("PR diperbarui.");
+
+}
+
+/* Lihat absen */
+
+function lihatAbsen(){
+
+alert(localStorage.absenData);
+
+}
+
+/* Library */
+
+function showLibrary(){
+
+const l=document.getElementById("library");
+
+l.style.display=
+l.style.display==="block"?
+"none":"block";
+
+}
+
+/* Share */
+
+function shareSite(){
+
+if(navigator.share){
+
+navigator.share({
+title:"Info PR 8E",
+url:location.href
+});
+
+}else{
+
+navigator.clipboard.writeText(
+location.href
+);
+
+alert("Link disalin.");
+
+}
+
+}
+
+function about(){
+
+alert(
+"Info PR Kelas 8E SMPN 2\nPowered & Coding by Fiyyan"
+);
+
+}
+
+/* Bubble */
+
+document.addEventListener(
+"click",
+e=>{
+
+let b=document.createElement("div");
+
+b.className="bubble";
+
+let size=
+20+Math.random()*30;
+
+b.style.width=size+"px";
+b.style.height=size+"px";
+
+b.style.left=e.clientX+"px";
+b.style.top=e.clientY+"px";
+
+b.style.background=
+"rgba(255,255,255,.5)";
+
+document.body.appendChild(b);
+
+setTimeout(()=>{
+b.remove();
+},700);
+
+}
+);
+
+</script>
+
+</body>
+</html>
